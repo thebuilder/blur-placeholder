@@ -5,7 +5,7 @@ questions:
       - Add the TheBuilder.BlurPlaceholder package to the Umbraco web project with dotnet add package TheBuilder.BlurPlaceholder.
       - The package registers its services and backoffice extension automatically.
       - The first startup installs the string data type and adds blurPlaceholder to the default Image media type.
-      - Blur Placeholder supports Umbraco CMS 17.1 through 18.x.
+      - Blur Placeholder supports Umbraco CMS 17.1 through 19.x.
     routes:
       - /quickstart
 
