@@ -89,23 +89,28 @@ internal sealed class BlurPlaceholderMaintenanceJob(
             foreach (var image in images.Where(media => forceRegeneration || NeedsBackfill(media)))
             {
                 cancellationToken.ThrowIfCancellationRequested();
-                var previousValue = image.GetValue<string>(Constants.PropertyAlias);
-                var result = await processor.GenerateAsync(image, cancellationToken);
-                var currentValue = image.GetValue<string>(Constants.PropertyAlias);
-                if (result.Mutation.Kind != PlaceholderMutationKind.Keep
-                    && !string.Equals(previousValue, currentValue, StringComparison.Ordinal))
+                PlaceholderGenerationStatus status;
+                try
                 {
-                    using (BlurPlaceholderMaintenanceSave.Begin())
-                    {
-                        mediaService.Save(image);
-                    }
+                    status = await ProcessImageAsync(image, cancellationToken);
+                }
+                catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+                {
+                    throw;
+                }
+                catch (Exception exception)
+                {
+                    // The cursor only moves after a whole page, so an exception that got out would make
+                    // every run stop at this image and never reach the ones after it.
+                    logger.LogWarning(exception, "Blur placeholder maintenance could not process image media {MediaKey}", image.Key);
+                    status = PlaceholderGenerationStatus.RetryableFailure;
                 }
 
-                if (result.Status == PlaceholderGenerationStatus.Generated)
+                if (status == PlaceholderGenerationStatus.Generated)
                 {
                     generated++;
                 }
-                else if (result.Status == PlaceholderGenerationStatus.RetryableFailure)
+                else if (status == PlaceholderGenerationStatus.RetryableFailure)
                 {
                     retryCount++;
                 }
@@ -139,6 +144,23 @@ internal sealed class BlurPlaceholderMaintenanceJob(
             retryCount,
             skipped);
         return true;
+    }
+
+    private async Task<PlaceholderGenerationStatus> ProcessImageAsync(IMedia image, CancellationToken cancellationToken)
+    {
+        var previousValue = image.GetValue<string>(Constants.PropertyAlias);
+        var result = await processor.GenerateAsync(image, cancellationToken);
+        var currentValue = image.GetValue<string>(Constants.PropertyAlias);
+        if (result.Mutation.Kind != PlaceholderMutationKind.Keep
+            && !string.Equals(previousValue, currentValue, StringComparison.Ordinal))
+        {
+            using (BlurPlaceholderMaintenanceSave.Begin())
+            {
+                mediaService.Save(image);
+            }
+        }
+
+        return result.Status;
     }
 
     private BlurPlaceholderMaintenanceCursor ReadCursor(string fingerprint, bool forceRegeneration)
