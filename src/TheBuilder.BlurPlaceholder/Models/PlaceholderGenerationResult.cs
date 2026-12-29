@@ -9,41 +9,25 @@ internal enum PlaceholderGenerationStatus
     RetryableFailure,
 }
 
-internal enum PlaceholderMutationKind
+/// <summary>
+/// What came of generating a placeholder. <paramref name="Value"/> is set only when one was generated:
+/// Disabled leaves the stored placeholder as it is, and every other status clears it.
+/// </summary>
+internal sealed record PlaceholderGenerationResult(PlaceholderGenerationStatus Status, string? Value = null, string? Message = null)
 {
-    Keep,
-    Clear,
-    Set,
-}
+    public static PlaceholderGenerationResult Empty { get; } = new(PlaceholderGenerationStatus.Empty);
 
-internal sealed record PlaceholderMutation(PlaceholderMutationKind Kind, string? Value)
-{
-    public static PlaceholderMutation Keep { get; } = new(PlaceholderMutationKind.Keep, null);
+    public static PlaceholderGenerationResult Disabled { get; } = new(PlaceholderGenerationStatus.Disabled);
 
-    public static PlaceholderMutation Clear { get; } = new(PlaceholderMutationKind.Clear, null);
-
-    public static PlaceholderMutation Set(string value)
+    public static PlaceholderGenerationResult Generated(string value)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(value);
-        return new PlaceholderMutation(PlaceholderMutationKind.Set, value);
+        return new(PlaceholderGenerationStatus.Generated, value);
     }
-}
-
-internal sealed record PlaceholderGenerationResult(
-    PlaceholderGenerationStatus Status,
-    PlaceholderMutation Mutation,
-    string? Message = null)
-{
-    public static PlaceholderGenerationResult Empty { get; } = new(PlaceholderGenerationStatus.Empty, PlaceholderMutation.Clear);
-
-    public static PlaceholderGenerationResult Disabled { get; } = new(PlaceholderGenerationStatus.Disabled, PlaceholderMutation.Keep);
-
-    public static PlaceholderGenerationResult Generated(string value) =>
-        new(PlaceholderGenerationStatus.Generated, PlaceholderMutation.Set(value));
 
     public static PlaceholderGenerationResult Unsupported(string message) =>
-        new(PlaceholderGenerationStatus.Unsupported, PlaceholderMutation.Clear, message);
+        new(PlaceholderGenerationStatus.Unsupported, Message: message);
 
     public static PlaceholderGenerationResult RetryableFailure(string message) =>
-        new(PlaceholderGenerationStatus.RetryableFailure, PlaceholderMutation.Clear, message);
+        new(PlaceholderGenerationStatus.RetryableFailure, Message: message);
 }

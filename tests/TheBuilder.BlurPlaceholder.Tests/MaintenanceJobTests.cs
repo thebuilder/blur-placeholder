@@ -243,12 +243,8 @@ public sealed class MaintenanceJobTests
                 {
                     var media = call.Arg<IMedia>();
                     Clock.Advance(TimePerImage);
-                    _placeholders[media] = Result.Mutation.Kind switch
-                    {
-                        PlaceholderMutationKind.Set => Result.Mutation.Value,
-                        PlaceholderMutationKind.Clear => string.Empty,
-                        _ => _placeholders[media],
-                    };
+                    if (Result.Status != PlaceholderGenerationStatus.Disabled)
+                        _placeholders[media] = Result.Value ?? string.Empty;
                     return Result;
                 });
 

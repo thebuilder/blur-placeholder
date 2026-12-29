@@ -50,18 +50,7 @@ internal sealed class MediaPlaceholderProcessor(
 
     private static void Apply(IMedia media, PlaceholderGenerationResult result)
     {
-        switch (result.Mutation.Kind)
-        {
-            case PlaceholderMutationKind.Keep:
-                return;
-            case PlaceholderMutationKind.Clear:
-                media.SetValue(Constants.PropertyAlias, string.Empty);
-                return;
-            case PlaceholderMutationKind.Set:
-                media.SetValue(Constants.PropertyAlias, result.Mutation.Value);
-                return;
-            default:
-                throw new InvalidOperationException($"Unsupported placeholder mutation {result.Mutation.Kind}.");
-        }
+        if (result.Status == PlaceholderGenerationStatus.Disabled) return;
+        media.SetValue(Constants.PropertyAlias, result.Value ?? string.Empty);
     }
 }

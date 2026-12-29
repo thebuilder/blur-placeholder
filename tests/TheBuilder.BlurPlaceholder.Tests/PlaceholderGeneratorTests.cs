@@ -28,7 +28,7 @@ public sealed class PlaceholderGeneratorTests
         });
 
         Assert.Equal(PlaceholderGenerationStatus.Generated, result.Status);
-        var value = Assert.IsType<string>(result.Mutation.Value);
+        var value = Assert.IsType<string>(result.Value);
         Assert.StartsWith(Constants.WebpDataUrlPrefix, value, StringComparison.Ordinal);
 
         using var decoded = Image.Load(Convert.FromBase64String(value[Constants.WebpDataUrlPrefix.Length..]));
@@ -59,7 +59,7 @@ public sealed class PlaceholderGeneratorTests
         var result = await generator.GenerateAsync(source);
 
         Assert.Equal(PlaceholderGenerationStatus.Generated, result.Status);
-        var value = Assert.IsType<string>(result.Mutation.Value);
+        var value = Assert.IsType<string>(result.Value);
         Assert.StartsWith(Constants.WebpDataUrlPrefix, value, StringComparison.Ordinal);
         var bytes = Convert.FromBase64String(value[Constants.WebpDataUrlPrefix.Length..]);
         var chunks = ReadWebpChunks(bytes);
@@ -79,7 +79,7 @@ public sealed class PlaceholderGeneratorTests
         });
 
         Assert.Equal(PlaceholderGenerationStatus.Generated, result.Status);
-        Assert.StartsWith(Constants.BlurHashPrefix, result.Mutation.Value, StringComparison.Ordinal);
+        Assert.StartsWith(Constants.BlurHashPrefix, result.Value, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -100,7 +100,7 @@ public sealed class PlaceholderGeneratorTests
         var firstResult = await GenerateAsync(first);
         var secondResult = await GenerateAsync(second);
 
-        Assert.Equal(firstResult.Mutation.Value, secondResult.Mutation.Value);
+        Assert.Equal(firstResult.Value, secondResult.Value);
     }
 
     [Fact]
@@ -113,7 +113,7 @@ public sealed class PlaceholderGeneratorTests
         });
 
         Assert.Equal(PlaceholderGenerationStatus.Generated, result.Status);
-        Assert.StartsWith(Constants.WebpDataUrlPrefix, result.Mutation.Value, StringComparison.Ordinal);
+        Assert.StartsWith(Constants.WebpDataUrlPrefix, result.Value, StringComparison.Ordinal);
     }
 
     [Theory]
@@ -142,8 +142,8 @@ public sealed class PlaceholderGeneratorTests
         });
 
         Assert.Equal(PlaceholderGenerationStatus.Generated, result.Status);
-        Assert.StartsWith(Constants.ThumbHashPrefix, result.Mutation.Value, StringComparison.Ordinal);
-        Assert.Equal("thumbhash:4RUKNZhwd3eBiHh3iHiIh4BxB+eI", result.Mutation.Value);
+        Assert.StartsWith(Constants.ThumbHashPrefix, result.Value, StringComparison.Ordinal);
+        Assert.Equal("thumbhash:4RUKNZhwd3eBiHh3iHiIh4BxB+eI", result.Value);
     }
 
     [Fact]
@@ -156,7 +156,7 @@ public sealed class PlaceholderGeneratorTests
         });
 
         Assert.Equal(PlaceholderGenerationStatus.Generated, result.Status);
-        Assert.StartsWith(Constants.WebpDataUrlPrefix, result.Mutation.Value, StringComparison.Ordinal);
+        Assert.StartsWith(Constants.WebpDataUrlPrefix, result.Value, StringComparison.Ordinal);
     }
 
     [Fact]

@@ -66,13 +66,4 @@ public sealed class OptionsAndContractTests
         Assert.Contains("RetryInterval", failures);
         Assert.Contains("Webp.MaximumDimension", failures);
     }
-
-    [Fact]
-    public void Generation_results_make_placeholder_mutation_explicit()
-    {
-        Assert.Equal(PlaceholderMutation.Set("value"), PlaceholderGenerationResult.Generated("value").Mutation);
-        Assert.Equal(PlaceholderMutation.Clear, PlaceholderGenerationResult.Unsupported("unsupported").Mutation);
-        Assert.Equal(PlaceholderMutation.Clear, PlaceholderGenerationResult.RetryableFailure("retry").Mutation);
-        Assert.Equal(PlaceholderMutation.Keep, PlaceholderGenerationResult.Disabled.Mutation);
-    }
 }

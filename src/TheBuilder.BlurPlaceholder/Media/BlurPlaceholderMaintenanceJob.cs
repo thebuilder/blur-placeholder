@@ -151,8 +151,7 @@ internal sealed class BlurPlaceholderMaintenanceJob(
         var previousValue = image.GetValue<string>(Constants.PropertyAlias);
         var result = await processor.GenerateAsync(image, cancellationToken);
         var currentValue = image.GetValue<string>(Constants.PropertyAlias);
-        if (result.Mutation.Kind != PlaceholderMutationKind.Keep
-            && !string.Equals(previousValue, currentValue, StringComparison.Ordinal))
+        if (!string.Equals(previousValue, currentValue, StringComparison.Ordinal))
         {
             using (BlurPlaceholderMaintenanceSave.Begin())
             {
