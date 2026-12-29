@@ -3,7 +3,7 @@
 import PageLayout from "blume/components/layout/PageLayout.astro";
 import data from "blume:data";
 import { loadUmbracoPackages } from "@thebuilder/umbraco-docs";
-import { EcosystemSection, InstallCommand, LandingHero, LandingRoot } from "@thebuilder/umbraco-docs/astro";
+import { EcosystemSection, InstallCommand, LandingFooter, LandingHero, LandingRoot } from "@thebuilder/umbraco-docs/astro";
 import HeroParticles from "@thebuilder/umbraco-docs/components/HeroParticles";
 import CodeBlock from "blume/components/content/CodeBlock.astro";
 
@@ -18,8 +18,6 @@ const ecosystemPackages = await loadUmbracoPackages();
 const { config } = data;
 
 const marketplaceUrl = blurPlaceholderPackage.links.marketplace;
-const nugetUrl = blurPlaceholderPackage.links.nuget;
-const repoUrl = blurPlaceholderPackage.links.github;
 const installCommand = "dotnet add package TheBuilder.BlurPlaceholder";
 const deliveryRequest =
   "GET /umbraco/delivery/api/v2/media/item/{mediaId}?expand=properties[$all]&fields=properties[blurPlaceholder]";
@@ -92,11 +90,11 @@ const features = [
       accent="generated in Umbraco."
       description="Generate a tiny WebP, BlurHash, or ThumbHash when an Image changes. Store it once, expose one self-describing string, and keep image processing out of public requests."
       compatibility={blurPlaceholderPackage.compatibility}
+      github={blurPlaceholderPackage.links.github}
     >
       <HeroParticles slot="background" logo="/logo-mark.svg" />
       <Fragment slot="actions">
         <a class="button button--primary" href="/quickstart">Get started</a>
-        <a class="button button--secondary" href={repoUrl} rel="noopener">View on GitHub</a>
       </Fragment>
       <InstallCommand slot="install" command={installCommand} />
       <div class="shell">
@@ -200,20 +198,7 @@ const features = [
     />
   </LandingRoot>
 
-  <footer class="home-footer" slot="footer">
-    <div class="shell home-footer__inner">
-      <div>
-        <strong>Blur Placeholder</strong>
-        <span>MIT licensed · built by <a href="https://github.com/thebuilder" rel="noopener">thebuilder</a></span>
-      </div>
-      <nav aria-label="Footer">
-        <a href="/overview">Docs</a>
-        <a href={repoUrl} rel="noopener">GitHub</a>
-        <a href={nugetUrl} rel="noopener">NuGet</a>
-        <a href={marketplaceUrl} rel="noopener">Marketplace</a>
-      </nav>
-    </div>
-  </footer>
+  <LandingFooter slot="footer" package={blurPlaceholderPackage} />
 </PageLayout>
 
 <script>
