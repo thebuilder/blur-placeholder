@@ -1,8 +1,8 @@
 .shell {
   width: 100%;
-  max-width: 72rem;
+  max-width: 72.5rem;
   margin-inline: auto;
-  padding-inline: 1.5rem;
+  padding-inline: 1.25rem;
 }
 
 .home {
@@ -34,15 +34,14 @@
 
 .section-heading {
   max-width: 40rem;
-  margin: 0 auto 2.5rem;
-  text-align: center;
+  margin: 0 0 2.5rem;
 }
 
 .rule {
   display: block;
   width: 2.75rem;
   height: 0.25rem;
-  margin: 0 auto 1.15rem;
+  margin: 0 0 1.15rem;
   border-radius: 999px;
   background: var(--udocs-gradient);
 }
@@ -107,7 +106,7 @@
   display: flex;
   width: fit-content;
   gap: 0.45rem;
-  margin: 1.5rem auto 0;
+  margin: 1.5rem 0 0;
   color: var(--blume-accent);
   font-weight: 650;
   text-decoration: none;
@@ -122,7 +121,6 @@
   align-items: center;
   gap: clamp(2rem, 6vw, 5rem);
 }
-.backoffice .rule { margin-inline: 0; }
 .backoffice__copy > p { margin-bottom: 1.5rem; }
 
 .screenshot {
@@ -157,25 +155,13 @@
   padding: clamp(2.5rem, 6vw, 4rem) 1.5rem;
   border: 1px solid color-mix(in oklab, var(--blume-accent) 30%, var(--blume-border));
   border-radius: calc(var(--blume-radius) * 1.6);
-  background: linear-gradient(155deg, color-mix(in oklab, #9b83ec 12%, var(--blume-background)), var(--blume-background) 72%);
+  background: linear-gradient(155deg, color-mix(in oklab, var(--udocs-violet) 12%, var(--blume-background)), var(--blume-background) 72%);
   text-align: center;
 }
-.closing__glow { position: absolute; inset: 0; background: radial-gradient(45% 100% at 12% 0%, color-mix(in oklab, var(--blume-accent) 15%, transparent), transparent 70%), radial-gradient(45% 100% at 88% 0%, color-mix(in oklab, #ed63ad 12%, transparent), transparent 70%); pointer-events: none; }
+.closing__glow { position: absolute; inset: 0; background: radial-gradient(45% 100% at 12% 0%, color-mix(in oklab, var(--blume-accent) 15%, transparent), transparent 70%), radial-gradient(45% 100% at 88% 0%, color-mix(in oklab, var(--udocs-magenta) 12%, transparent), transparent 70%); pointer-events: none; }
 .closing :is(h2, p, .closing__actions) { position: relative; }
 .closing > p { max-width: 38rem; margin: 0 auto 1.75rem; }
 .closing__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
-
-/* Avoid stacking the shared section's bottom margin with this custom page's
-   footer spacing. The component's presentation remains package-owned. */
-.home .udocs-ecosystem { margin-block: clamp(4rem, 9vw, 7rem) 0; }
-
-.home-footer { margin-top: clamp(4rem, 9vw, 7rem); border-top: 1px solid var(--blume-border); padding-block: 2.5rem; }
-.home-footer__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; }
-.home-footer__inner > div { display: flex; flex-direction: column; gap: 0.15rem; }
-.home-footer__inner span { color: var(--blume-muted-foreground); font-size: 0.85rem; }
-.home-footer a { color: inherit; text-decoration: none; }
-.home-footer a:hover { color: var(--blume-accent); text-decoration: underline; }
-.home-footer nav { display: flex; flex-wrap: wrap; gap: 1.25rem; color: var(--blume-muted-foreground); font-size: 0.9rem; }
 
 @media (max-width: 56.25rem) {
   .format-grid,
@@ -183,8 +169,6 @@
   .format-card { display: grid; grid-template-columns: minmax(8rem, 0.8fr) 1.2fr; }
   .format-card__image { height: 100%; min-height: 9rem; }
   .backoffice { grid-template-columns: 1fr; }
-  .backoffice__copy { text-align: center; }
-  .backoffice .rule { margin-inline: auto; }
 }
 
 @media (max-width: 38.75rem) {
