@@ -3,7 +3,6 @@ namespace TheBuilder.BlurPlaceholder;
 internal static class Constants
 {
     public const string PackageName = "TheBuilder.BlurPlaceholder";
-    public const string ApiName = "thebuilderblurplaceholder";
     public const string ConfigurationSection = "BlurPlaceholder";
     public const string PropertyAlias = "blurPlaceholder";
     public const string SourcePropertyAlias = "umbracoFile";
