@@ -37,10 +37,14 @@ internal sealed class MediaPlaceholderProcessor(
         {
             throw;
         }
-        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        catch (Exception exception)
         {
-            logger.LogWarning(exception, "Could not read image media {MediaKey} at {MediaPath}", media.Key, mediaPath);
-            return PlaceholderGenerationResult.RetryableFailure(exception.Message);
+            // Storage providers throw their own exception types, and a placeholder must never fail the
+            // media save. Clearing the value is what makes maintenance retry the image.
+            logger.LogWarning(exception, "Could not generate a placeholder for image media {MediaKey} at {MediaPath}", media.Key, mediaPath);
+            var failure = PlaceholderGenerationResult.RetryableFailure(exception.Message);
+            Apply(media, failure);
+            return failure;
         }
     }
 

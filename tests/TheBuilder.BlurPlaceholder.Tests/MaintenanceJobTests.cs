@@ -139,6 +139,21 @@ public sealed class MaintenanceJobTests
         Assert.False(BlurPlaceholderMaintenanceSave.IsActive);
     }
 
+    [Fact]
+    public async Task An_image_that_cannot_be_saved_does_not_stop_the_ones_after_it()
+    {
+        var fixture = new JobFixture(new BlurPlaceholderOptions(), pageCount: 3);
+        fixture.OnSave = media =>
+        {
+            if (media == fixture.Images[1]) throw new InvalidOperationException("The save failed.");
+        };
+
+        await fixture.Job.ExecuteAsync(CancellationToken.None);
+
+        await fixture.Processor.Received(1).GenerateAsync(fixture.Images[2], Arg.Any<CancellationToken>());
+        Assert.True(fixture.Store.ContainsKey(Constants.LastMaintenanceScanKey));
+    }
+
     [Theory]
     [InlineData(false, false, 30, false)]
     [InlineData(true, false, 30, true)]
