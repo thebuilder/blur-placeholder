@@ -2,7 +2,7 @@
 title: Quickstart
 description: Install Blur Placeholder in an Umbraco CMS 17 project, configure the output format, and verify the generated property.
 seo:
-  image: /og/quickstart.png
+  image: /og/v2/quickstart.png
 ---
 
 This is the complete first-time setup path. Stay on this page from installation to a verified placeholder.
