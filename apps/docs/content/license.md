@@ -2,7 +2,7 @@
 title: License
 description: MIT licensing for the package and attribution for the bundled ThumbHash port and other third-party code.
 seo:
-  image: /og/license.png
+  image: /og/v2/license.png
 ---
 
 The package is released under the MIT license.

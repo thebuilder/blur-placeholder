@@ -2,7 +2,7 @@
 title: Operations
 description: How save-time generation, backfills, retries, and schema ownership work, and what to check when a placeholder is missing.
 seo:
-  image: /og/operations.png
+  image: /og/v2/operations.png
 ---
 
 ## Generation on save
